@@ -1,0 +1,45 @@
+<%- include('../partials/header.ejs') %>
+
+    <section class="auth-page">
+        <div class="auth-card">
+            <h1>Welcome Back</h1>
+            <p class="auth-description">Sign in to continue your Kizuna Rail journey.</p>
+
+            <% if (registered) { %>
+                <p class="auth-success" role="status">
+                    Your account was created successfully. You can now sign in.
+                </p>
+                <% } %>
+
+                    <% if (error) { %>
+                        <p class="auth-error" role="alert">
+                            <%= error %>
+                        </p>
+                        <% } %>
+
+                            <form action="/login" method="POST" class="auth-form">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" id="email" name="email" class="form-input" autocomplete="email"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" id="password" name="password" class="form-input"
+                                        autocomplete="current-password" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    Sign In
+                                </button>
+                            </form>
+
+                            <p class="auth-switch">
+                                Don't have an account?
+                                <a href="/register">Create an account</a>
+                            </p>
+        </div>
+    </section>
+
+    <%- include('../partials/footer.ejs') %>
