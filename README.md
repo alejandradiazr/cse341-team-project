@@ -107,3 +107,11 @@ Forking maintains the connection to the original repository and allows you to co
 ## License
 
 This is an educational project—feel free to use it for learning and teaching. The project is released under the MIT License; see `LICENSE.txt` for the full text.
+
+## Local Development
+To run the Kizuna Rail application locally:
+
+1. Install the project dependencies using npm install.
+2. Configure the environment variables in your .env file.
+3. Start the development server using npm run dev.
+4. Open http://localhost:3000 in your browser.
