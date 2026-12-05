@@ -115,3 +115,33 @@ To run the Kizuna Rail application locally:
 2. Configure the environment variables in your .env file.
 3. Start the development server using npm run dev.
 4. Open http://localhost:3000 in your browser.
+
+## Authentication and User Accounts
+Kizuna Rail includes an authentication system that allows users to create accounts and securely access the application.
+
+Registering an Account
+1. Open the registration page at /register.
+2. Enter your display name, username, email, and password.
+3. Confirm your password.
+4. Submit the registration form.
+5. After successful registration, you will be redirected to the login page.
+
+Logging In
+1. Open the login page at /login.
+2. Enter your registered email address and password.
+3. Submit the login form.
+4. After successful authentication, you will be redirected to the appropriate page based on your account role.
+
+User Roles
+The application currently supports two roles:
+
+- Customer: A regular user who can access the customer-facing application.
+- Admin: An administrator who can access the protected admin dashboard at /admin.
+
+Logging Out
+Users can log out by submitting a POST request to /logout. This destroys the current session and ends the authenticated session.
+
+Security
+- Passwords are hashed using bcrypt before being stored in the database.
+- User authentication is managed through server-side sessions.
+- Protected pages verify that users are logged in and have the required role before granting access.
