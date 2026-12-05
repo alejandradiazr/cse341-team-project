@@ -14,10 +14,31 @@
         </select>
     </div>
 
+    <div class="trips-pagination-settings">
+        <label for="trips-page-size">Trips per page:</label>
+        <select id="trips-page-size">
+            <option value="2">2</option>
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+        </select>
+    </div>
+
     <div class="trips-state" id="trips-loading">Loading trips...</div>
     <div class="trips-state trips-error" id="trips-error" hidden></div>
 
     <div class="routes-grid" id="routes-list"></div>
+
+    <div class="trips-pagination" id="trips-pagination" hidden>
+        <button type="button" id="trips-previous" disabled>
+            Previous
+        </button>
+
+        <span id="trips-page-info"></span>
+
+        <button type="button" id="trips-next" disabled>
+            Next
+        </button>
+    </div>
 
     <template id="route-card-template">
         <div class="route-card">

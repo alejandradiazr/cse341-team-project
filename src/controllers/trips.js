@@ -1,4 +1,3 @@
-
 import {
     getTripById as findTripById,
     getAllTrips as findAllTrips,
@@ -23,9 +22,29 @@ export async function getTripById(req, res) {
 
 export async function getAllTrips(req, res) {
     try {
-        const trips = await findAllTrips();
+        const page = req.query.page === undefined
+            ? 1
+            : Number(req.query.page);
 
-        return res.status(200).json({ trips });
+        const limit = req.query.limit === undefined
+            ? 10
+            : Number(req.query.limit);
+
+        if (
+            !Number.isInteger(page) ||
+            page < 1 ||
+            !Number.isInteger(limit) ||
+            limit < 1 ||
+            limit > 50
+        ) {
+            return res.status(400).json({
+                error: 'Invalid pagination parameters. Page must be a positive integer and limit must be between 1 and 50.'
+            });
+        }
+
+        const result = await findAllTrips({ page, limit });
+
+        return res.status(200).json(result);
     } catch (error) {
         console.error('Error fetching trips:', error);
         return res.status(500).json({ error: 'Failed to fetch trips' });
