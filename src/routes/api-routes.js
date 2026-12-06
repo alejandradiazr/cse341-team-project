@@ -11,25 +11,61 @@ import {
 
 const router = Router();
 
+
 /**
  * @swagger
  * /api/trips:
  *   get:
- *     summary: Get all trips
- *     description: Retrieve a list of all available scenic train trips.
+ *     summary: Get paginated trips
+ *     description: Retrieve scenic train trips using server-side pagination.
  *     tags: [Trips]
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: The page number to retrieve.
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           maximum: 50
+ *           default: 10
+ *         description: The maximum number of trips per page.
  *     responses:
  *       200:
- *         description: List of trips retrieved successfully.
+ *         description: Paginated trips retrieved successfully.
  *         content:
  *           application/json:
  *             schema:
  *               type: object
  *               properties:
- *                 trips:
+ *                 data:
  *                   type: array
  *                   items:
  *                     type: object
+ *                 pagination:
+ *                   type: object
+ *                   properties:
+ *                     page:
+ *                       type: integer
+ *                     limit:
+ *                       type: integer
+ *                     totalItems:
+ *                       type: integer
+ *                     totalPages:
+ *                       type: integer
+ *                     hasNextPage:
+ *                       type: boolean
+ *                     hasPreviousPage:
+ *                       type: boolean
+ *       400:
+ *         description: Invalid pagination parameters.
  *       500:
  *         description: Failed to fetch trips.
  */

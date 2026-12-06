@@ -1,9 +1,8 @@
-
 import mongoose from 'mongoose';
 
-const connectMongoose = async () => {
-    const connectionString = process.env.MONGODB_URI;
-    const databaseName = process.env.MONGODB_DB_NAME || 'practice';
+const connectMongoose = async (options = {}) => {
+    const connectionString = options.connectionString || process.env.MONGODB_URI;
+    const databaseName = options.databaseName || process.env.MONGODB_DB_NAME || 'practice';
 
     if (!connectionString) {
         throw new Error('MONGODB_URI is required.');
