@@ -11,13 +11,12 @@ import {
 
 const router = Router();
 
-
 /**
  * @swagger
  * /api/trips:
  *   get:
- *     summary: Get paginated trips
- *     description: Retrieve scenic train trips using server-side pagination.
+ *     summary: Get paginated and filtered trips
+ *     description: Retrieve scenic train trips using server-side pagination, region and season filters, and keyword search.
  *     tags: [Trips]
  *     parameters:
  *       - in: query
@@ -37,9 +36,30 @@ const router = Router();
  *           maximum: 50
  *           default: 10
  *         description: The maximum number of trips per page.
+ *       - in: query
+ *         name: region
+ *         required: false
+ *         schema:
+ *           type: string
+ *           enum: [central, hokkaido, kansai, northern]
+ *         description: Filter trips by region.
+ *       - in: query
+ *         name: season
+ *         required: false
+ *         schema:
+ *           type: string
+ *           enum: [autumn, spring, summer, winter]
+ *         description: Filter trips by best season.
+ *       - in: query
+ *         name: search
+ *         required: false
+ *         schema:
+ *           type: string
+ *           maxLength: 100
+ *         description: Search trip names and descriptions using partial, case-insensitive matching.
  *     responses:
  *       200:
- *         description: Paginated trips retrieved successfully.
+ *         description: Paginated and filtered trips retrieved successfully.
  *         content:
  *           application/json:
  *             schema:
@@ -65,7 +85,7 @@ const router = Router();
  *                     hasPreviousPage:
  *                       type: boolean
  *       400:
- *         description: Invalid pagination parameters.
+ *         description: Invalid pagination, region, season, or search parameters.
  *       500:
  *         description: Failed to fetch trips.
  */

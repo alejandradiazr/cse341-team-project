@@ -4,16 +4,45 @@ export async function getTripById(id) {
     return Trip.findOne({ id }).lean();
 }
 
-export async function getAllTrips({ page = 1, limit = 10 } = {}) {
+function escapeRegex(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export async function getAllTrips({
+    page = 1,
+    limit = 10,
+    region,
+    season,
+    search
+} = {}) {
     const skip = (page - 1) * limit;
 
+    const filters = {};
+
+    if (region) {
+        filters.region = region;
+    }
+
+    if (season) {
+        filters.bestSeason = season;
+    }
+
+    if (search) {
+        const searchRegex = new RegExp(escapeRegex(search), 'i');
+
+        filters.$or = [
+            { name: searchRegex },
+            { description: searchRegex }
+        ];
+    }
+
     const [trips, totalItems] = await Promise.all([
-        Trip.find({})
+        Trip.find(filters)
             .sort({ id: 1 })
             .skip(skip)
             .limit(limit)
             .lean(),
-        Trip.countDocuments({})
+        Trip.countDocuments(filters)
     ]);
 
     const totalPages = Math.ceil(totalItems / limit);
