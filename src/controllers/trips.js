@@ -22,15 +22,15 @@ export async function getTripById(req, res) {
 
 export async function getAllTrips(req, res) {
     try {
-        const page = req.query.page === undefined
-            ? 1
-            : Number(req.query.page);
+        const rawPage = req.query.page;
+        const rawLimit = req.query.limit;
 
-        const limit = req.query.limit === undefined
-            ? 10
-            : Number(req.query.limit);
+        const page = rawPage === undefined ? 1 : Number(rawPage);
+        const limit = rawLimit === undefined ? 10 : Number(rawLimit);
 
         if (
+            (rawPage !== undefined && typeof rawPage !== 'string') ||
+            (rawLimit !== undefined && typeof rawLimit !== 'string') ||
             !Number.isInteger(page) ||
             page < 1 ||
             !Number.isInteger(limit) ||
@@ -42,7 +42,61 @@ export async function getAllTrips(req, res) {
             });
         }
 
-        const result = await findAllTrips({ page, limit });
+        const { region, season, search } = req.query;
+
+        const validRegions = [
+            'central',
+            'hokkaido',
+            'kansai',
+            'northern'
+        ];
+
+        const validSeasons = [
+            'autumn',
+            'spring',
+            'summer',
+            'winter'
+        ];
+
+        if (
+            region !== undefined &&
+            (typeof region !== 'string' || !validRegions.includes(region))
+        ) {
+            return res.status(400).json({
+                error: 'Invalid region. Choose a valid region.'
+            });
+        }
+
+        if (
+            season !== undefined &&
+            (typeof season !== 'string' || !validSeasons.includes(season))
+        ) {
+            return res.status(400).json({
+                error: 'Invalid season. Choose a valid season.'
+            });
+        }
+
+        if (search !== undefined && typeof search !== 'string') {
+            return res.status(400).json({
+                error: 'Search must be a text value.'
+            });
+        }
+
+        const normalizedSearch = search?.trim();
+
+        if (normalizedSearch && normalizedSearch.length > 100) {
+            return res.status(400).json({
+                error: 'Search must not exceed 100 characters.'
+            });
+        }
+
+        const result = await findAllTrips({
+            page,
+            limit,
+            region,
+            season,
+            search: normalizedSearch
+        });
 
         return res.status(200).json(result);
     } catch (error) {

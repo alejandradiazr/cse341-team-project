@@ -3,12 +3,19 @@
     <h1><%- title %></h1>
 
     <div id="filters">
-        Search by Region:
+        <label for="trip-search">Search trips:</label>
+        <form id="trip-search-form">
+            <input type="search" id="trip-search" name="search" maxlength="100"
+                placeholder="Search by trip name or description">
+            <button type="submit">Search</button>
+        </form>
+
+        <label for="region-filter">Search by Region:</label>
         <select id="region-filter">
             <option value="all">All Regions</option>
         </select>
 
-        Search by Season:
+        <label for="season-filter">Search by Season:</label>
         <select id="season-filter">
             <option value="all">Any Season</option>
         </select>
