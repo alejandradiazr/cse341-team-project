@@ -192,3 +192,25 @@ describe('GET /api/trips invalid filters and search', () => {
         expect(response.body).toHaveProperty('error');
     });
 });
+
+describe('GET /api/trips/:id', () => {
+    test('returns a trip when a valid ID is provided', async () => {
+        const response = await request(app).get('/api/trips/sakura-valley');
+
+        expect(response.status).toBe(200);
+        expect(response.body.id).toBe('sakura-valley');
+        expect(response.body.name).toBe('Sakura Valley Limited');
+        expect(response.body.region).toBe('kansai');
+        expect(response.body.startStation).toBe('osaka');
+        expect(response.body.endStation).toBe('wakayama');
+    });
+
+    test('returns 404 when the trip does not exist', async () => {
+        const response = await request(app).get('/api/trips/nonexistent-trip');
+
+        expect(response.status).toBe(404);
+        expect(response.body).toEqual({
+            error: 'Trip not found'
+        });
+    });
+});
