@@ -3,11 +3,16 @@ import { getAllBookings } from '../controllers/bookings.js';
 import {
     getTripById,
     getAllTrips,
+    createTrip,
+    updateTrip,
+    deleteTrip
 } from '../controllers/trips.js';
 import {
     getSchedulesForTrip,
     getSchedulesForTripAndMonth,
 } from '../controllers/schedules.js';
+
+import { requireApiRole } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -90,6 +95,9 @@ const router = Router();
  *         description: Failed to fetch trips.
  */
 router.get('/trips', getAllTrips);
+router.post('/trips', requireApiRole('admin'), createTrip);
+router.put('/trips/:id', requireApiRole('admin'), updateTrip);
+router.delete('/trips/:id', requireApiRole('admin'), deleteTrip);
 
 /**
  * @swagger

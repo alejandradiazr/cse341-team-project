@@ -1,6 +1,9 @@
 import {
     getTripById as findTripById,
     getAllTrips as findAllTrips,
+    createTrip as saveTrip,
+    updateTrip as modifyTrip,
+    deleteTrip as removeTrip
 } from '../models/trips.js';
 
 export async function getTripById(req, res) {
@@ -130,4 +133,86 @@ export function listTripsPage(req, res) {
     return res.render('trips/list', {
         title: 'Scenic Train Trips'
     });
+}
+
+export async function createTrip(req, res) {
+    try {
+        const trip = await saveTrip(req.body);
+
+        return res.status(201).json(trip);
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                error: 'A trip with this ID already exists.'
+            });
+        }
+
+        if (error.name === 'ValidationError' || error.name === 'CastError') {
+            return res.status(400).json({
+                error: 'Invalid trip data.'
+            });
+        }
+
+        console.error('Error creating trip:', error);
+        return res.status(500).json({
+            error: 'Failed to create trip.'
+        });
+    }
+}
+
+export async function updateTrip(req, res) {
+    try {
+        const { id } = req.params;
+
+        const trip = await modifyTrip(id, req.body);
+
+        if (!trip) {
+            return res.status(404).json({
+                error: 'Trip not found'
+            });
+        }
+
+        return res.status(200).json(trip);
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                error: 'A trip with this ID already exists.'
+            });
+        }
+
+        if (error.name === 'ValidationError' || error.name === 'CastError') {
+            return res.status(400).json({
+                error: 'Invalid trip data.'
+            });
+        }
+
+        console.error('Error updating trip:', error);
+        return res.status(500).json({
+            error: 'Failed to update trip.'
+        });
+    }
+}
+
+export async function deleteTrip(req, res) {
+    try {
+        const { id } = req.params;
+
+        const trip = await removeTrip(id);
+
+        if (!trip) {
+            return res.status(404).json({
+                error: 'Trip not found'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Trip deleted successfully.',
+            trip
+        });
+    } catch (error) {
+        console.error('Error deleting trip:', error);
+        return res.status(500).json({
+            error: 'Failed to delete trip.'
+        });
+    }
 }

@@ -59,3 +59,22 @@ export async function getAllTrips({
         }
     };
 }
+
+export async function createTrip(tripData) {
+    return Trip.create(tripData);
+}
+
+export async function updateTrip(id, tripData) {
+    return Trip.findOneAndUpdate(
+        { id },
+        { $set: tripData },
+        {
+            returnDocument: 'after',
+            runValidators: true
+        }
+    ).lean();
+}
+
+export async function deleteTrip(id) {
+    return Trip.findOneAndDelete({ id }).lean();
+}
