@@ -123,6 +123,41 @@ describe('GET /api/trips filters', () => {
     });
 });
 
+test('returns the second page of filtered trips with correct pagination metadata', async () => {
+        const response = await request(app).get(
+            '/api/trips?region=kansai&page=2&limit=1'
+        );
+
+        expect(response.status).toBe(200);
+        expect(response.body.data).toHaveLength(1);
+        expect(response.body.data.every((trip) => trip.region === 'kansai')).toBe(true);
+        expect(response.body.pagination).toEqual({
+            page: 2,
+            limit: 1,
+            totalItems: 2,
+            totalPages: 2,
+            hasNextPage: false,
+            hasPreviousPage: true
+        });
+    });
+
+    test('returns an empty page when filtered pagination exceeds the available results', async () => {
+        const response = await request(app).get(
+            '/api/trips?region=kansai&page=3&limit=1'
+        );
+
+        expect(response.status).toBe(200);
+        expect(response.body.data).toEqual([]);
+        expect(response.body.pagination).toEqual({
+            page: 3,
+            limit: 1,
+            totalItems: 2,
+            totalPages: 2,
+            hasNextPage: false,
+            hasPreviousPage: true
+        });
+    });
+
 describe('GET /api/trips keyword search', () => {
     test('searches trip names without case sensitivity', async () => {
         const response = await request(app).get('/api/trips?search=sakura');
