@@ -121,9 +121,8 @@ describe('GET /api/trips filters', () => {
             hasPreviousPage: false
         });
     });
-});
 
-test('returns the second page of filtered trips with correct pagination metadata', async () => {
+    test('returns the second page of filtered trips with correct pagination metadata', async () => {
         const response = await request(app).get(
             '/api/trips?region=kansai&page=2&limit=1'
         );
@@ -157,6 +156,7 @@ test('returns the second page of filtered trips with correct pagination metadata
             hasPreviousPage: true
         });
     });
+});
 
 describe('GET /api/trips keyword search', () => {
     test('searches trip names without case sensitivity', async () => {
