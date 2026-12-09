@@ -202,6 +202,25 @@ describe('GET /api/trips keyword search', () => {
         expect(response.status).toBe(200);
         expect(response.body.data).toEqual([]);
     });
+    test('trims leading and trailing spaces from search terms', async () => {
+        const response = await request(app).get(
+            '/api/trips?search=%20sakura%20'
+        );
+
+        expect(response.status).toBe(200);
+        expect(response.body.data).toHaveLength(1);
+        expect(response.body.data[0].id).toBe('sakura-valley');
+    });
+
+    test('returns all trips when the search contains only whitespace', async () => {
+        const response = await request(app).get(
+            '/api/trips?search=%20%20%20'
+        );
+
+        expect(response.status).toBe(200);
+        expect(response.body.data).toHaveLength(6);
+        expect(response.body.pagination.totalItems).toBe(6);
+    });
 });
 
 describe('GET /api/trips invalid filters and search', () => {
